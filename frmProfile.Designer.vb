@@ -23,8 +23,10 @@ Partial Class frmProfile
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         pnlProfile = New Panel()
+        lblMessage = New Label()
+        btnSave = New Button()
         lblOwnerName = New Label()
-        Me.txtMonthlyBudget = New System.Windows.Forms.TextBox()
+        txtMonthlyBudget = New TextBox()
         lblMonthlyBudget = New Label()
         txtStartBalance = New TextBox()
         lblStartBalance = New Label()
@@ -40,8 +42,6 @@ Partial Class frmProfile
         txtBusinessName = New TextBox()
         lblBusinessName = New Label()
         lblTitle = New Label()
-        btnSave = New Button()
-        lblMessage = New Label()
         pnlProfile.SuspendLayout()
         SuspendLayout()
         ' 
@@ -51,7 +51,7 @@ Partial Class frmProfile
         pnlProfile.Controls.Add(lblMessage)
         pnlProfile.Controls.Add(btnSave)
         pnlProfile.Controls.Add(lblOwnerName)
-        pnlProfile.Controls.Add(Me.txtMonthlyBudget)
+        pnlProfile.Controls.Add(txtMonthlyBudget)
         pnlProfile.Controls.Add(lblMonthlyBudget)
         pnlProfile.Controls.Add(txtStartBalance)
         pnlProfile.Controls.Add(lblStartBalance)
@@ -72,6 +72,31 @@ Partial Class frmProfile
         pnlProfile.Size = New Size(700, 540)
         pnlProfile.TabIndex = 0
         ' 
+        ' lblMessage
+        ' 
+        lblMessage.BackColor = Color.Transparent
+        lblMessage.ForeColor = Color.FromArgb(CByte(255), CByte(138), CByte(128))
+        lblMessage.Location = New Point(18, 481)
+        lblMessage.Name = "lblMessage"
+        lblMessage.Size = New Size(620, 30)
+        lblMessage.TabIndex = 19
+        lblMessage.TextAlign = ContentAlignment.MiddleCenter
+        ' 
+        ' btnSave
+        ' 
+        btnSave.BackColor = Color.FromArgb(CByte(46), CByte(204), CByte(113))
+        btnSave.Cursor = Cursors.Hand
+        btnSave.FlatAppearance.BorderSize = 0
+        btnSave.FlatStyle = FlatStyle.Flat
+        btnSave.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnSave.ForeColor = Color.FromArgb(CByte(11), CByte(37), CByte(69))
+        btnSave.Location = New Point(85, 411)
+        btnSave.Name = "btnSave"
+        btnSave.Size = New Size(300, 50)
+        btnSave.TabIndex = 18
+        btnSave.Text = "SAVE PROFILE"
+        btnSave.UseVisualStyleBackColor = False
+        ' 
         ' lblOwnerName
         ' 
         lblOwnerName.AutoSize = True
@@ -86,11 +111,11 @@ Partial Class frmProfile
         ' 
         ' txtMonthlyBudget
         ' 
-        Me.txtMonthlyBudget.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Me.txtMonthlyBudget.Location = New Point(205, 364)
-        Me.txtMonthlyBudget.Name = "txtMonthlyBudget"
-        Me.txtMonthlyBudget.Size = New Size(360, 29)
-        Me.txtMonthlyBudget.TabIndex = 16
+        txtMonthlyBudget.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtMonthlyBudget.Location = New Point(208, 364)
+        txtMonthlyBudget.Name = "txtMonthlyBudget"
+        txtMonthlyBudget.Size = New Size(360, 29)
+        txtMonthlyBudget.TabIndex = 16
         ' 
         ' lblMonthlyBudget
         ' 
@@ -98,7 +123,7 @@ Partial Class frmProfile
         lblMonthlyBudget.BackColor = Color.Transparent
         lblMonthlyBudget.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblMonthlyBudget.ForeColor = Color.White
-        lblMonthlyBudget.Location = New Point(0, 364)
+        lblMonthlyBudget.Location = New Point(3, 364)
         lblMonthlyBudget.Name = "lblMonthlyBudget"
         lblMonthlyBudget.Size = New Size(199, 25)
         lblMonthlyBudget.TabIndex = 15
@@ -106,7 +131,7 @@ Partial Class frmProfile
         ' 
         ' txtStartBalance
         ' 
-        txtStartBalance.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtStartBalance.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtStartBalance.Location = New Point(188, 312)
         txtStartBalance.Name = "txtStartBalance"
         txtStartBalance.Size = New Size(360, 29)
@@ -127,7 +152,7 @@ Partial Class frmProfile
         ' cboCurrency
         ' 
         cboCurrency.DropDownStyle = ComboBoxStyle.DropDownList
-        cboCurrency.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        cboCurrency.Font = New Font("Segoe UI", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         cboCurrency.FormattingEnabled = True
         cboCurrency.Location = New Point(160, 270)
         cboCurrency.Name = "cboCurrency"
@@ -149,7 +174,7 @@ Partial Class frmProfile
         ' cboBusinessType
         ' 
         cboBusinessType.DropDownStyle = ComboBoxStyle.DropDownList
-        cboBusinessType.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        cboBusinessType.Font = New Font("Segoe UI", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         cboBusinessType.FormattingEnabled = True
         cboBusinessType.Location = New Point(188, 231)
         cboBusinessType.Name = "cboBusinessType"
@@ -170,7 +195,7 @@ Partial Class frmProfile
         ' 
         ' txtLocation
         ' 
-        txtLocation.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtLocation.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtLocation.Location = New Point(188, 189)
         txtLocation.Name = "txtLocation"
         txtLocation.Size = New Size(360, 29)
@@ -182,7 +207,7 @@ Partial Class frmProfile
         lblLocation.BackColor = Color.Transparent
         lblLocation.Font = New Font("Segoe UI Semibold", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblLocation.ForeColor = Color.White
-        lblLocation.Location = New Point(29, 186)
+        lblLocation.Location = New Point(20, 189)
         lblLocation.Name = "lblLocation"
         lblLocation.Size = New Size(162, 25)
         lblLocation.TabIndex = 7
@@ -190,7 +215,7 @@ Partial Class frmProfile
         ' 
         ' txtPhone
         ' 
-        txtPhone.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtPhone.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtPhone.Location = New Point(188, 154)
         txtPhone.Name = "txtPhone"
         txtPhone.Size = New Size(230, 29)
@@ -210,7 +235,7 @@ Partial Class frmProfile
         ' 
         ' txtOwnerName
         ' 
-        txtOwnerName.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtOwnerName.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         txtOwnerName.Location = New Point(188, 116)
         txtOwnerName.Name = "txtOwnerName"
         txtOwnerName.Size = New Size(360, 29)
@@ -247,31 +272,6 @@ Partial Class frmProfile
         lblTitle.TabIndex = 0
         lblTitle.Text = "BUSINESS PROFILE"
         lblTitle.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' btnSave
-        ' 
-        btnSave.BackColor = Color.FromArgb(CByte(46), CByte(204), CByte(113))
-        btnSave.Cursor = Cursors.Hand
-        btnSave.FlatAppearance.BorderSize = 0
-        btnSave.FlatStyle = FlatStyle.Flat
-        btnSave.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        btnSave.ForeColor = Color.FromArgb(CByte(11), CByte(37), CByte(69))
-        btnSave.Location = New Point(85, 411)
-        btnSave.Name = "btnSave"
-        btnSave.Size = New Size(300, 50)
-        btnSave.TabIndex = 18
-        btnSave.Text = "SAVE PROFILE"
-        btnSave.UseVisualStyleBackColor = False
-        ' 
-        ' lblMessage
-        ' 
-        lblMessage.BackColor = Color.Transparent
-        lblMessage.ForeColor = Color.FromArgb(CByte(255), CByte(138), CByte(128))
-        lblMessage.Location = New Point(18, 481)
-        lblMessage.Name = "lblMessage"
-        lblMessage.Size = New Size(620, 30)
-        lblMessage.TabIndex = 19
-        lblMessage.TextAlign = ContentAlignment.MiddleCenter
         ' 
         ' frmProfile
         ' 
