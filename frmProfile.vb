@@ -85,7 +85,7 @@ Public Class frmProfile
                     cmd.ExecuteNonQuery()
                 End Using
             End Using
-            ShowMessage("Profile saved.", True)
+            If Modal Then Close()
         Catch ex As MySqlException
             ShowMessage("Could not save: " & ex.Message, False)
         End Try
@@ -96,8 +96,6 @@ Public Class frmProfile
         lblMessage.Text = message
     End Sub
 
-    Private Sub frmProfile_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
-        Application.Exit()
-    End Sub
+
 
 End Class

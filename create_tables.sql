@@ -23,3 +23,14 @@ CREATE TABLE business_profile (
     monthly_budget DECIMAL(12,2),
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
+
+CREATE TABLE transactions (
+    transaction_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    type ENUM('Income','Expense') NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL,
+    transaction_date DATE NOT NULL,
+    note VARCHAR(200),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
