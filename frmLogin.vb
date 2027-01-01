@@ -49,7 +49,7 @@ Public Class frmLogin
         btnLogin.Enabled = True
 
         If loggedIn Then
-            Dim nextForm As New frmProfile()
+            Dim nextForm As New frmDashboard()
             nextForm.Show()
             Me.Hide()
         Else
