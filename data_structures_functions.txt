@@ -1,0 +1,61 @@
+DATA STRUCTURES AND PROCEDURES PLAN - SME BUDGETING AND CASH FLOW
+Users: small business owners (one role)
+Records: users, business_profile, transactions
+
+DATA STRUCTURE
+Form/event: frmTransaction / frmTransaction_Load
+Structure and element types: String() array
+Purpose: income or expense category names
+Add/access/remove: added to cboCategory with AddRange; user selects one
+Empty / invalid index / missing key: SelectedIndex = -1 shows "Choose a category."
+Persistence: temporary memory; the chosen category is saved in the database
+
+DATA STRUCTURE
+Form/event: frmDashboard / LoadData
+Structure and element types: DataGridView row collection (DataGridViewRow)
+Purpose: dgvRecent holds up to 10 recent transactions
+Add/access/remove: Rows.Clear before reloading, Rows.Add for each record
+Empty / invalid index / missing key: table stays empty if there are no records
+Persistence: database is the source of truth
+
+DATA STRUCTURE
+Form/event: frmProfile / frmProfile_Load
+Structure and element types: String() arrays
+Purpose: business types and currencies
+Add/access/remove: Items.Clear then AddRange; user selects one of each
+Empty / invalid index / missing key: SelectedIndex = -1 blocks saving
+Persistence: temporary memory; selections are saved in the database
+
+SUB
+Name and form: LoadData, frmDashboard
+Parameters: none
+Action: reads records, calculates totals and updates the dashboard
+Called from: frmDashboard_Load, AddEntry, EditProfile
+
+SUB
+Name and form: ShowMessage, frmProfile
+Parameters: message As String, success As Boolean
+Action: shows the message in green or red
+Called from: LoadProfile, btnSave_Click
+
+FUNCTION
+Name and form: NewCommand, frmDashboard
+Parameters: sql As String, conn As MySqlConnection, monthStart As Date
+Returns: MySqlCommand with the user ID and month dates added as parameters
+Validation or error handling: database errors are caught in LoadData
+Called from: LoadData
+
+FUNCTION
+Name and form: GetConnection, DbConnection module
+Parameters: none
+Returns: MySqlConnection built from local settings
+Validation or error handling: forms use Try...Catch when opening it
+Called from: dashboard, profile and transaction database code
+
+LOGIN / ROLE FLOW
+Inputs and validation: username and password must not be blank
+Trusted account/role source: users table in MySQL; no separate roles
+Success: store the user's ID and name, open the dashboard; open the profile
+form if no profile exists. Records are filtered by the logged-in user ID
+Failure / database unavailable: "Incorrect username or password." for wrong
+details; a database connection message and stay on login if unavailable

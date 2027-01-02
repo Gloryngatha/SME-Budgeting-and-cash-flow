@@ -1,0 +1,76 @@
+CONTROL STRUCTURES PLAN - SME BUDGETING AND CASH FLOW
+Users: small business owners
+Forms: splash, login, register, business profile, dashboard, transaction
+Main records: users, business_profile, transactions
+
+SEQUENTIAL
+Form/event: frmTransaction / SaveTransaction (SAVE button click)
+Action: the user records an income or expense
+Steps: choose category, type amount, date and note -> check category and amount -> open database and insert the record -> close the form -> dashboard reloads and shows new totals
+
+Form/event: frmDashboard / LoadData
+Action: the user views the business position
+Steps: read profile -> total the transactions -> currentBalance = startBalance + totalIncome - totalExpenses -> percentUsed = monthExpenses / budget * 100 -> display cards, bar and tables
+
+SELECTION
+Form/event: frmLogin / btnLogin_Click
+Condition: are the login details correct (loggedIn)?
+If true: open the dashboard and hide the login form
+Otherwise: show "Incorrect username or password."
+
+Form/event: frmDashboard / frmDashboard_Shown
+Condition: does the user have no business profile?
+If true: open the profile form
+Otherwise: stay on the dashboard
+
+Form/event: frmProfile / btnSave_Click
+Condition: is the business name blank, or type or currency not chosen?
+If true: show "Enter the business name, type and currency." and return
+Otherwise: continue to check the amounts
+
+Form/event: frmTransaction / frmTransaction_Load
+Condition: is transactionType "Income"?
+If true: load income categories
+Otherwise: load expense categories
+
+Form/event: frmDashboard / LoadData
+Condition: budget and percentage used (If / ElseIf / Else)
+If budget = 0: green, ask the user to set a budget
+ElseIf over 100%: red, over budget warning
+ElseIf 80% or more: orange, careful warning
+Otherwise: green, no warning
+
+ITERATION
+Form/event: frmDashboard / LoadData
+Repeated task: add each recent transaction (up to 10) to the table
+Loop: While r.Read()
+Stop condition: no more records to read
+
+Form/event: frmDashboard / LoadData
+Repeated task: add each expense category total for this month
+Loop: While r.Read()
+Stop condition: no more categories to read
+
+Form/event: frmDashboard / NewGrid
+Repeated task: add each column heading to a table
+Loop: For Each
+Stop condition: all headings have been added
+
+INPUT AND CONVERSION
+Control and input: txtAmount, money amount
+Conversion: Decimal.TryParse
+Valid range: greater than 0, up to 9,999,999,999
+If invalid: show "Enter an amount greater than 0." and return
+Display: recent transactions table and dashboard totals
+
+Control and input: txtStartBalance, money amount
+Conversion: Decimal.TryParse
+Valid range: 0 to 9,999,999,999
+If invalid: show "Enter valid amounts (0 or more)." and return
+Display: used in the current balance on the dashboard
+
+Control and input: txtMonthlyBudget, money amount
+Conversion: Decimal.TryParse
+Valid range: 0 to 9,999,999,999
+If invalid: show "Enter valid amounts (0 or more)." and return
+Display: monthly budget text and bar on the dashboard
