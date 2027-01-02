@@ -22,13 +22,11 @@ Visual Basic (Windows Forms, .NET), MySQL 8, MySql.Data, BCrypt.Net-Next, dotenv
 ## How to use
 Register, log in, complete the business profile, then add income and expenses from the dashboard.
 
-## Screenshots
-![Splash](screenshots/splash.png)
-![Login](screenshots/login.png)
-![Register](screenshots/register.png)
-![Profile](screenshots/profile.png)
-![Dashboard](screenshots/dashboard.png)
-
+![Splash](PROJECT%20SCREENSHOOTS/splash%20form.png)
+![Login](PROJECT%20SCREENSHOOTS/login.png)
+![Register](PROJECT%20SCREENSHOOTS/create%20account.png)
+![Profile](PROJECT%20SCREENSHOOTS/profile.png)
+![Dashboard](PROJECT%20SCREENSHOOTS/dashboard%20or%20main.png)
 ## Planning files
 - `variables.txt`
 - `control_structures.txt`
